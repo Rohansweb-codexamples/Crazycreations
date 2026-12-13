@@ -83,7 +83,7 @@ async function saveSettings(e){e.preventDefault();try{await api('saveSettings',{
  document.body.appendChild(snow);
  
  const banner=document.createElement('section');banner.className='cc-admin-holiday';
- banner.innerHTML='<div><h2>The North Pole helpers are here!</h2><p>The elves are helping you run CrazyCreations this Christmas.</p></div><div class="cc-admin-holiday-pics"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker elves in their workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker elf skiing"></div>';
+ banner.innerHTML='<div><h2>The North Pole helpers are here!</h2><p>The elves are helping you run CrazyCreations this Christmas.</p></div><div><div class="cc-admin-holiday-pics"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker elves in their workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker elf skiing"></div><small style="display:block;text-align:right;color:#66847a;font-size:10px;margin-top:5px">Santa Tracker artwork by Google · CC BY</small></div>';
  const login=document.getElementById('loginWrap');if(login)login.insertAdjacentElement('beforebegin',banner);
  
 })();
