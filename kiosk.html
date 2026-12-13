@@ -103,6 +103,39 @@ body:not(.cc-christmas) .cc-winter-world,body:not(.cc-christmas) .cc-snow-layer,
 @media(max-width:700px){.cc-winter-world .p1{transform:scale(.48)!important;transform-origin:bottom!important}.cc-winter-world .p2{left:3%!important;transform:scale(.38)!important;transform-origin:bottom!important}.cc-winter-world .p3{right:0!important;transform:scale(.45)!important;transform-origin:bottom!important}.cc-winter-world .p4{transform:scale(.58)!important;transform-origin:bottom!important}.cc-snow-toggle{right:12px!important;bottom:12px!important}}
 @media(prefers-reduced-motion:reduce){.cc-snowflake{animation:none!important}}
 
+
+/* Quiet animated North Pole workshop */
+.cc-elf-workshop{position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:164px!important;z-index:2!important;pointer-events:none!important;overflow:hidden!important;display:none!important}
+body.cc-christmas .cc-elf-workshop{display:block!important}
+.cc-elf-workshop:before{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(180deg,#e9f8ffdd,#fff 75%);border-top:2px solid #d7edf5}
+.cc-workbench{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(360px,48vw);height:48px;background:linear-gradient(#a96c42,#754326);border:4px solid #61371f;border-radius:9px 9px 3px 3px;box-shadow:0 7px 0 #59351f}
+.cc-workbench:before,.cc-workbench:after{content:"";position:absolute;top:42px;width:13px;height:28px;background:#704323;border-radius:0 0 4px 4px}
+.cc-workbench:before{left:20px}.cc-workbench:after{right:20px}
+.cc-elf{position:absolute;bottom:68px;width:72px;height:90px;animation:cc-elf-bob 2.1s ease-in-out infinite;transform-origin:bottom center}
+.cc-elf.left{left:calc(50% - 165px)}.cc-elf.right{left:calc(50% + 94px);animation-delay:-.9s;transform:scaleX(-1)}
+.cc-elf .hat{position:absolute;left:17px;top:0;width:39px;height:38px;background:#c92f3d;clip-path:polygon(0 100%,12% 26%,100% 0,77% 100%);transform:rotate(-7deg)}
+.cc-elf .hat:after{content:"";position:absolute;right:-5px;top:-2px;width:13px;height:13px;background:#fff;border-radius:50%}
+.cc-elf .face{position:absolute;left:15px;top:25px;width:43px;height:38px;background:#f4c49b;border-radius:45% 45% 48% 48%;box-shadow:inset 0 -5px #e9aa80}
+.cc-elf .ear{position:absolute;top:38px;width:13px;height:17px;background:#f4c49b;border-radius:90% 10% 90% 10%}
+.cc-elf .ear.one{left:8px}.cc-elf .ear.two{right:7px;transform:scaleX(-1)}
+.cc-elf .eye{position:absolute;top:39px;left:27px;width:4px;height:5px;background:#263b36;border-radius:50%;box-shadow:15px 0 #263b36}
+.cc-elf .smile{position:absolute;top:49px;left:31px;width:12px;height:6px;border-bottom:2px solid #a34d4b;border-radius:50%}
+.cc-elf .collar{position:absolute;left:17px;top:59px;width:40px;height:9px;background:#fff;border-radius:5px}
+.cc-elf .body{position:absolute;left:18px;top:65px;width:39px;height:28px;background:#16845a;border-radius:12px 12px 5px 5px;border-bottom:5px solid #b82e3a}
+.cc-elf .arm{position:absolute;top:68px;left:48px;width:31px;height:10px;background:#16845a;border:3px solid #f4c49b;border-radius:12px;transform:rotate(24deg);transform-origin:5px center;animation:cc-wrap 1.05s ease-in-out infinite}
+.cc-elf .hand{position:absolute;right:-4px;top:-3px;width:11px;height:11px;background:#f4c49b;border-radius:50%}
+.cc-elf .leg{position:absolute;top:89px;left:23px;width:10px;height:19px;background:#263d38;border-radius:5px}
+.cc-elf .leg.two{left:43px}
+.cc-elf .shoe{position:absolute;top:102px;left:16px;width:22px;height:9px;background:#a92e3c;border-radius:12px 3px 5px 5px}
+.cc-elf .shoe.two{left:38px}
+.cc-gift{position:absolute;bottom:67px;left:calc(50% - 25px);width:38px;height:31px;background:#d63c4c;border:2px solid #fff0d5;border-radius:3px;animation:cc-gift-work 2.8s ease-in-out infinite}
+.cc-gift:before{content:"";position:absolute;left:14px;top:-2px;width:7px;height:31px;background:#f4cf69}
+.cc-gift:after{content:"";position:absolute;left:9px;top:-10px;width:17px;height:10px;border:4px solid #f4cf69;border-radius:50% 50% 0 50%;transform:rotate(-15deg)}
+.cc-gift.g2{left:calc(50% + 22px);bottom:72px;transform:scale(.7);animation-delay:-1.4s;background:#247bb1}
+@keyframes cc-elf-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes cc-wrap{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-33deg)}}
+@keyframes cc-gift-work{0%,100%{translate:0 0}50%{translate:8px -2px}}
+@media(max-width:650px){.cc-elf-workshop{height:116px!important;opacity:.88}.cc-workbench{width:190px;height:33px;bottom:17px}.cc-workbench:before,.cc-workbench:after{top:28px;height:17px}.cc-elf{transform:scale(.68);transform-origin:bottom center;bottom:46px}.cc-elf.left{left:calc(50% - 115px)}.cc-elf.right{left:calc(50% + 49px);transform:scaleX(-1) scale(.68)}.cc-gift{bottom:49px;transform:scale(.7)}.cc-gift.g2{bottom:52px}}
 </style></head><body><header class="top"><div class="brand">CrazyCreations · CHRISTMAS KIOSK</div><div class="controls"><button onclick="goFullscreen()">⛶ Full screen</button><button onclick="exitKiosk()">Exit kiosk</button></div></header><div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><section class="hero"><div class="christmas-scene" aria-hidden="true"><div class="tree one"></div><div class="tree two"></div><div class="elf one"><i></i><b></b></div><div class="elf two"><i></i><b></b></div></div><div class="eyebrow">NORTH POLE WORKSHOP · CHRISTMAS SPECIAL</div><h1>Christmas creations!</h1><p>The elves are helping out at CrazyCreations, choosing their favourite handmade creations for the Christmas shop.</p></section><main id="grid" class="grid"><div class="empty">Loading starred creations…</div></main><footer class="footer">The elves are helping out · Made with imagination at CrazyCreations · Pay on delivery</footer>
 <script>
 const API="https://script.google.com/macros/s/AKfycbySzBM9pwxqNBwz_Ck2WF6IG7P0wiurQwqmg-mrsSqVwFas4-RymXuxkc5T7qtlE_QE/exec";
@@ -141,4 +174,14 @@ load();setInterval(load,60000);
  paint();
 })();
 
+</script>
+<script>
+(()=> {
+ const date=new Date(),christmas=date.getMonth()===11&&date.getDate()>=1&&date.getDate()<=26;
+ if(!christmas||document.querySelector('.cc-elf-workshop'))return;
+ const scene=document.createElement('div');scene.className='cc-elf-workshop';scene.setAttribute('aria-hidden','true');
+ const elf=(side)=>'<div class="cc-elf '+side+'"><i class="hat"></i><i class="face"></i><i class="ear one"></i><i class="ear two"></i><i class="eye"></i><i class="smile"></i><i class="collar"></i><i class="body"></i><i class="arm"><i class="hand"></i></i><i class="leg"></i><i class="leg two"></i><i class="shoe"></i><i class="shoe two"></i></div>';
+ scene.innerHTML='<div class="cc-workbench"></div>'+elf('left')+elf('right')+'<i class="cc-gift"></i><i class="cc-gift g2"></i>';
+ document.body.appendChild(scene);
+})();
 </script></body></html>
