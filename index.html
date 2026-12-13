@@ -218,23 +218,23 @@ body.cc-gradient-cursor .cc-gradient-pointer{display:block}
 @media(prefers-reduced-motion:reduce){.cc-home-elf,.cc-elf-wave{animation:none!important}}
 /* Google Santa Tracker elf illustrations, CC BY 4.0 */
 .cc-santa-elves{display:none;position:absolute;left:3%;right:3%;bottom:0;height:clamp(120px,20vw,220px);z-index:3;align-items:flex-end;justify-content:space-around;gap:1.5%;pointer-events:none;overflow:hidden}
-body.cc-christmas .cc-santa-elves{display:flex}
-.cc-santa-elves img{display:block;width:13%;height:100%;max-width:150px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 8px #243a3233);animation:cc-tracker-elf-bounce 2.4s ease-in-out infinite}
+body.cc-christmas .cc-santa-elves{display:flex!important;position:absolute!important;left:0!important;right:0!important;bottom:0!important;height:clamp(150px,24vw,250px)!important;z-index:20!important;visibility:visible!important;opacity:1!important}
+.cc-santa-elves img{display:block!important;visibility:visible!important;opacity:1!important;width:14%;height:100%;max-width:180px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 8px 8px #243a3233);animation:cc-tracker-elf-bounce 2.4s ease-in-out infinite}
 .cc-santa-elves img:nth-child(2){animation-delay:-.4s}.cc-santa-elves img:nth-child(3){animation-delay:-.8s}.cc-santa-elves img:nth-child(4){animation-delay:-1.2s}.cc-santa-elves img:nth-child(5){animation-delay:-1.6s}.cc-santa-elves img:nth-child(6){animation-delay:-2s}
 @keyframes cc-tracker-elf-bounce{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-11px) rotate(2deg)}}
 .cc-art-credit{display:block;margin-top:12px;font-size:10px;opacity:.8}.cc-art-credit a{color:inherit}
-@media(max-width:650px){.cc-santa-elves{left:0;right:0;height:112px;gap:0}.cc-santa-elves img{width:16%;max-width:none}}
+@media(max-width:650px){.cc-santa-elves{left:0;right:0;height:145px!important;gap:0}.cc-santa-elves img{width:16%;max-width:none}}
 </style></head><body>
 <div class="cc-site-controls" aria-label="Website appearance settings"><button id="ccThemeToggle" type="button" aria-pressed="true">Christmas: On</button></div><div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
 <section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high">
 <div class="cc-santa-elves" aria-label="Six animated elves from Google Santa Tracker">
-<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/elfexpress/img/elf-1-front.svg" alt="Santa Tracker elf 1">
-<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/elfexpress/img/elf-2-front.svg" alt="Santa Tracker elf 2">
-<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/elfexpress/img/elf-3-front.svg" alt="Santa Tracker elf 3">
-<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/elfexpress/img/elf-4-front.svg" alt="Santa Tracker elf 4">
-<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/elfexpress/img/elf-5-front.svg" alt="Santa Tracker elf 5">
-<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/scenes/elfexpress/img/elf-6-front.svg" alt="Santa Tracker elf 6">
+<img src="assets/elves/elf-1-front.svg" alt="Santa Tracker elf 1">
+<img src="assets/elves/elf-2-front.svg" alt="Santa Tracker elf 2">
+<img src="assets/elves/elf-3-front.svg" alt="Santa Tracker elf 3">
+<img src="assets/elves/elf-4-front.svg" alt="Santa Tracker elf 4">
+<img src="assets/elves/elf-5-front.svg" alt="Santa Tracker elf 5">
+<img src="assets/elves/elf-6-front.svg" alt="Santa Tracker elf 6">
 </div></section>
 <main class="wrap"><section class="benefits"><div class="benefit"><div class="benefit-icon">♡</div><div><strong>Made for creativity</strong><small>Unique handmade finds</small></div></div><div class="benefit"><div class="benefit-icon">✿</div><div><strong>Made with creativity</strong><small>Find your next favourite</small></div></div><div class="benefit"><div class="benefit-icon">✓</div><div><strong>Pay on delivery</strong><small>Pay when your order arrives</small></div></div></section>
 <section id="categories"><div class="section-head"><div><div class="eyebrow">Find your next project</div><h2>Explore our creations</h2><p>Discover colourful, creative pieces ready to take home.</p></div></div><div class="categories"><button class="category" onclick="categorySearch('jewellery')"><strong>Jewellery & accessories</strong><small>Handmade pieces to wear</small><em>◉</em></button><button class="category" onclick="categorySearch('paper')"><strong>Paper creations</strong><small>Cards, gifts & decorations</small><em>✂</em></button><button class="category" onclick="categorySearch('paint')"><strong>Painted creations</strong><small>Colourful one-of-a-kind finds</small><em>✿</em></button><button class="category" onclick="categorySearch('sewing')"><strong>Sewn & knitted</strong><small>Cosy and crafty creations</small><em>◎</em></button></div></section>
