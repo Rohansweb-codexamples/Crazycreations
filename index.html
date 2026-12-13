@@ -5,7 +5,7 @@
 
 /* Light theme is the permanent default */
 :root{color-scheme:light}html{color-scheme:light}body{background:#fffafc;animation:page-in .65s ease both}.announcement{animation:drop-in .55s ease both}.nav{animation:drop-in .65s ease both}.hero>div:first-child{animation:rise-in .8s .08s both}.hero-art{animation:rise-in .9s .18s both}.art-card{animation:craft-float 6s ease-in-out infinite}.thread{animation:thread-turn 18s linear infinite}.spark{animation:sparkle 2.8s ease-in-out infinite}.s2{animation-delay:.7s}.s3{animation-delay:1.3s}.benefit,.category,.card{animation:rise-in .65s both}.benefit:nth-child(2),.category:nth-child(2),.card:nth-child(2){animation-delay:.08s}.benefit:nth-child(3),.category:nth-child(3),.card:nth-child(3){animation-delay:.16s}.category:nth-child(4),.card:nth-child(4){animation-delay:.24s}.category{transition:transform .25s,box-shadow .25s,filter .25s}.category:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 14px 28px #764b7420;filter:saturate(1.08)}.primary,.secondary,.basket,.add,.close{transition:transform .2s,filter .2s,box-shadow .2s}.primary:hover,.secondary:hover,.basket:hover,.add:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 8px 18px #764b7420}.modal{animation:modal-pop .25s ease both}.shade.show{animation:shade-in .2s ease both}.about{animation:rise-in .7s both}@keyframes page-in{from{opacity:0}to{opacity:1}}@keyframes drop-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}@keyframes rise-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes craft-float{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(1deg) translateY(-9px)}}@keyframes thread-turn{to{transform:rotate(360deg)}}@keyframes sparkle{0%,100%{opacity:.45;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(18deg)}}@keyframes modal-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes shade-in{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-\n.hero-banner{width:100%;max-width:1400px;margin:0 auto;background:linear-gradient(110deg,#fbd6e9,#d8c4f8);overflow:hidden}.hero-banner img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;object-position:center}@media(max-width:700px){.hero-banner img{min-height:150px;object-fit:contain}}\n
+\n.hero-banner{position:relative;width:100%;max-width:1400px;margin:0 auto;background:linear-gradient(110deg,#fbd6e9,#d8c4f8);overflow:hidden}.hero-banner img{display:block;width:100%;height:auto;max-height:430px;object-fit:cover;object-position:center}@media(max-width:700px){.hero-banner img{min-height:150px;object-fit:contain}}\n
 /* Bright, joyful handmade-shop palette */
 :root{--ink:#a52e83;--muted:#a45b91;--line:#f6cce7;--cream:#fffaff}
 body{background:linear-gradient(180deg,#fff8fd 0%,#fffdf5 48%,#f5fbff 100%);color:#a52e83}
@@ -225,7 +225,7 @@ body.cc-christmas .cc-santa-elves{display:flex}
 .cc-art-credit{display:block;margin-top:12px;font-size:10px;opacity:.8}.cc-art-credit a{color:inherit}
 @media(max-width:650px){.cc-santa-elves{left:0;right:0;height:112px;gap:0}.cc-santa-elves img{width:16%;max-width:none}}
 </style></head><body>
-<div class="cc-site-controls" aria-label="Website appearance settings"><button id="ccThemeToggle" type="button" aria-pressed="true">Christmas: On</button></div>\n<div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
+<div class="cc-site-controls" aria-label="Website appearance settings"><button id="ccThemeToggle" type="button" aria-pressed="true">Christmas: On</button></div><div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
 <section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high">
 <div class="cc-santa-elves" aria-label="Six animated elves from Google Santa Tracker">
@@ -265,7 +265,7 @@ load();
  const seasonalDefault=seasonalDate.getMonth()===11&&seasonalDate.getDate()>=1&&seasonalDate.getDate()<=26;
  let christmas=seasonalDefault;
  try{
-  const savedTheme=localStorage.getItem('cc-christmas-enabled');
+  const savedTheme=localStorage.getItem('cc-christmas-enabled-v2');
   if(savedTheme!==null)christmas=savedTheme==='true';
  }catch(e){}
  function buildWinter(){
@@ -291,7 +291,7 @@ load();
   themeButton.textContent='Christmas: '+(christmas?'On':'Off');
   themeButton.setAttribute('aria-pressed',String(christmas));
  }
- themeButton.addEventListener('click',()=>{christmas=!christmas;try{localStorage.setItem('cc-christmas-enabled',String(christmas))}catch(e){}paint()});
+ themeButton.addEventListener('click',()=>{christmas=!christmas;try{localStorage.setItem('cc-christmas-enabled-v2',String(christmas))}catch(e){}paint()});
  paint();
 })();
 
