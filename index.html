@@ -205,6 +205,12 @@ body.cc-christmas .cc-google-elf-scenes{display:grid;grid-template-columns:repea
 .cc-google-elf-card iframe{display:block;width:100%;height:clamp(170px,24vw,260px);border:0;background:#d9f0fb}
 .cc-google-elf-credit{grid-column:1/-1;text-align:center;color:#547c70;font-size:10px;margin-top:-5px}
 @media(max-width:650px){body.cc-christmas .cc-google-elf-scenes{grid-template-columns:1fr;width:94%;gap:10px;margin:12px auto 18px}.cc-google-elf-card iframe{height:210px}}
+
+.cc-google-elf-heading{grid-column:1/-1;text-align:center;padding:12px 16px 5px;color:#145f48}
+.cc-google-elf-heading span{display:block;font-size:11px;letter-spacing:3px;font-weight:900;color:#b72e45}
+.cc-google-elf-heading strong{display:block;font:800 clamp(24px,3vw,36px) 'DM Sans',sans-serif;margin:4px 0}
+.cc-google-elf-heading p{margin:0;color:#477a69;font-size:13px}
+.cc-google-elf-card a{display:inline-block;margin:0 12px 10px;color:#146b4e;font-size:12px;font-weight:800}
 </style></head><body>
 <div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
@@ -275,9 +281,8 @@ load();
  const panel=document.createElement('section');
  panel.className='cc-google-elf-scenes';
  panel.setAttribute('aria-label','Google Santa Tracker animated elf scenes');
- panel.innerHTML=
-  '<article class="cc-google-elf-card"><h3>Elf Ski · Snowy mountain run</h3><iframe title="Google Santa Tracker Elf Ski scene" src="https://santatracker.google.com/st/scenes/elfski/" loading="lazy" allow="fullscreen; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe></article>'+
-  '<article class="cc-google-elf-card"><h3>Elf Maker · North Pole workshop</h3><iframe title="Google Santa Tracker Elf Maker scene" src="https://santatracker.google.com/st/scenes/elfmaker/" loading="lazy" allow="fullscreen; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe></article>'+
+ panel.innerHTML='<div class="cc-google-elf-heading"><span>CRAZYCREATIONS</span><strong>Christmas Workshop</strong><p>Our festive corner — watch the elves ski and make presents.</p></div>'+\n  '<article class="cc-google-elf-card"><h3>Elf Ski · Snowy mountain run</h3><iframe title="Google Santa Tracker Elf Ski scene" src="https://santatracker.google.com/st/scenes/elfski/" loading="lazy" allow="fullscreen; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://santatracker.google.com/st/scenes/elfski/" target="_blank" rel="noopener">Open Elf Ski separately</a></article>'+
+  '<article class="cc-google-elf-card"><h3>Elf Maker · North Pole workshop</h3><iframe title="Google Santa Tracker Elf Maker scene" src="https://santatracker.google.com/st/scenes/elfmaker/" loading="lazy" allow="fullscreen; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://santatracker.google.com/st/scenes/elfmaker/" target="_blank" rel="noopener">Open Elf Maker separately</a></article>'+
   '<div class="cc-google-elf-credit">Google Santa Tracker scenes · Google’s open-source project · CC BY artwork</div>';
  const anchor=document.querySelector('.hero-banner');if(anchor)anchor.insertAdjacentElement('afterend',panel);
 })();
