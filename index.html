@@ -82,20 +82,28 @@ body.cc-christmas .cc-seasonal-ribbon{display:block}
 body.cc-christmas .cc-winter-stamp{display:inline-block;margin:0 0 10px;padding:7px 12px;border-radius:20px;background:#176d4c;color:white;font-size:11px;font-weight:900;letter-spacing:1px}
 @media(prefers-reduced-motion:reduce){.cc-snowflake{animation:none}}
 </style><style>
-.cc-mini-scene{display:none;position:absolute;right:22px;bottom:8px;width:170px;height:112px;pointer-events:none;z-index:3}
-body.cc-christmas .cc-mini-scene{display:block}
-.cc-mini-tree{position:absolute;bottom:0;width:0;height:0;border-left:24px solid transparent;border-right:24px solid transparent;border-bottom:72px solid #176d4c;filter:drop-shadow(0 3px 2px #124c3844)}
-.cc-mini-tree:after{content:"";position:absolute;left:-4px;top:68px;width:8px;height:13px;background:#875332}
-.cc-mini-tree.a{right:0}.cc-mini-tree.b{right:47px;transform:scale(.72);transform-origin:bottom}
-.cc-mini-elf{position:absolute;left:0;bottom:0;width:49px;height:82px}
-.cc-mini-elf:before{content:"";position:absolute;left:10px;top:19px;width:30px;height:30px;border-radius:50%;background:#e8b58d;box-shadow:0 32px 0 4px #178252}
-.cc-mini-elf:after{content:"";position:absolute;left:3px;top:3px;width:44px;height:25px;background:#c93248;clip-path:polygon(0 100%,18% 0,55% 55%,100% 0,88% 100%)}
-.cc-mini-elf i{position:absolute;left:18px;top:33px;width:4px;height:4px;border-radius:50%;background:#50372f;box-shadow:12px 0 #50372f;z-index:1}
-.cc-mini-elf b{position:absolute;left:16px;top:44px;width:14px;height:6px;border-bottom:2px solid #9c4d48;border-radius:50%;z-index:1}
-body.cc-christmas .hero-banner,body.cc-christmas .kiosk-preview{position:relative}
-body.cc-christmas .cc-seasonal-ribbon{position:relative;overflow:hidden;padding-right:185px}
-body.cc-christmas .cc-seasonal-ribbon:after{content:"";position:absolute;right:18px;bottom:-7px;width:150px;height:38px;background:linear-gradient(90deg,transparent 0 12%,#176d4c 12% 24%,transparent 24% 34%,#b72e45 34% 46%,transparent 46% 58%,#176d4c 58% 72%,transparent 72%);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
-@media(max-width:600px){.cc-mini-scene{transform:scale(.7);transform-origin:bottom right;right:5px;opacity:.85}.cc-seasonal-ribbon{padding-right:12px!important}.cc-seasonal-ribbon:after{display:none}}
+/* Clean Christmas hero: real Google Santa Tracker illustrations, no CSS-drawn characters */
+.cc-mini-scene{display:none!important}.cc-winter-stamp{display:none!important}
+.cc-holiday-hero{display:none;max-width:1500px;margin:0 auto;padding:clamp(18px,3vw,38px) clamp(18px,5vw,70px);min-height:260px;grid-template-columns:minmax(250px,.9fr) minmax(320px,1.1fr);gap:24px;align-items:center;background:linear-gradient(115deg,#dff5ff 0%,#f8fcff 42%,#e2f4e9 100%);overflow:hidden}
+body.cc-christmas .cc-holiday-hero{display:grid}
+body.cc-christmas .hero-banner{display:none!important}
+.cc-holiday-copy .eyebrow{color:#b52e45;font-size:11px;font-weight:900;letter-spacing:2px}
+.cc-holiday-copy h1{font:800 clamp(34px,4.5vw,58px)/1.02 'Playfair Display',Georgia,serif;color:#126b4b;margin:10px 0}
+.cc-holiday-copy p{font-size:15px;line-height:1.6;color:#315f56;max-width:480px;margin:0}
+.cc-holiday-pictures{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.cc-holiday-pictures img{display:block;width:100%;height:205px;object-fit:cover;border-radius:20px;border:5px solid #fff;box-shadow:0 12px 28px #286c5330}
+.cc-holiday-credit{grid-column:1/-1;text-align:right;font-size:10px;color:#66847a}
+body.cc-christmas .announcement{background:linear-gradient(100deg,#0c684c,#188552 55%,#b72e45)!important}
+body.cc-christmas .nav{border-bottom:3px solid #b72e45}
+body.cc-christmas .logo,body.cc-christmas .logo span{color:#176b4c}
+body.cc-christmas .basket,body.cc-christmas .primary,body.cc-christmas .btn{background:linear-gradient(100deg,#176d4c,#b72e45)!important;color:#fff}
+body.cc-christmas .benefit,body.cc-christmas .card{border-color:#cfe8d9}
+body.cc-christmas .section-head h2{color:#176b4c}
+body.cc-christmas footer{background:linear-gradient(100deg,#0c684c,#176d4c);color:#fff}
+body.cc-christmas .cc-winter-decor{z-index:0}
+body.cc-christmas .wrap,body.cc-christmas .nav,body.cc-christmas .announcement,body.cc-christmas footer{position:relative;z-index:1}
+body.cc-christmas .cc-seasonal-ribbon{display:none!important}
+@media(max-width:760px){.cc-holiday-hero{grid-template-columns:1fr;gap:14px;padding:22px 5%;min-height:0}.cc-holiday-pictures img{height:150px}.cc-holiday-copy h1{font-size:38px}.cc-holiday-copy p{font-size:13px}}
 </style></head><body>
 <div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
@@ -124,18 +132,21 @@ async function placeOrder(e){e.preventDefault();if(!basket.length)return;let btn
 load();
 </script>
 <script>
+
+<script>
 (()=> {
- const now=new Date(), christmas=now.getMonth()===11&&now.getDate()>=1&&now.getDate()<=26;
- document.body.classList.toggle('cc-christmas',christmas);
- if(!christmas)return;
- const ribbon=document.createElement('div');ribbon.className='cc-seasonal-ribbon';ribbon.textContent='THE NORTH POLE WORKSHOP · CHRISTMAS AT CRAZYCREATIONS'; 
- const top=document.querySelector('.announcement,.top');if(top)top.insertAdjacentElement('afterend',ribbon);else document.body.prepend(ribbon);
+ const d=new Date(),isChristmas=d.getMonth()===11&&d.getDate()>=1&&d.getDate()<=26;
+ document.body.classList.toggle('cc-christmas',isChristmas);
+ if(!isChristmas)return;
  const snow=document.createElement('div');snow.className='cc-winter-decor';snow.setAttribute('aria-hidden','true');
  for(let i=0;i<7;i++){const flake=document.createElement('i');flake.className='cc-snowflake';snow.appendChild(flake)}
  document.body.appendChild(snow);
- const hero=document.querySelector('.hero-banner,.hero,.kiosk-preview');
- if(hero){const scene=document.createElement('div');scene.className='cc-mini-scene';scene.setAttribute('aria-hidden','true');scene.innerHTML='<div class="cc-mini-tree a"></div><div class="cc-mini-tree b"></div><div class="cc-mini-elf"><i></i><b></b></div>';hero.appendChild(scene);
- const stamp=document.createElement('div');stamp.className='cc-winter-stamp';stamp.textContent='ELVES AT WORK · CHRISTMAS SPECIAL';hero.insertAdjacentElement('afterbegin',stamp)}
- const announce=document.getElementById('announcement');if(announce)announce.textContent='The elves are helping out · Handmade Christmas creations · Pay on delivery';
+ 
+ const hero=document.createElement('section');hero.className='cc-holiday-hero';
+ hero.innerHTML='<div class="cc-holiday-copy"><div class="eyebrow">NORTH POLE WORKSHOP · CHRISTMAS SPECIAL</div><h1>The elves are helping out!</h1><p>Our little helpers have arrived at CrazyCreations to bring some North Pole magic to the handmade shop.</p></div><div class="cc-holiday-pictures"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker elves creating in the workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker elf enjoying a snowy mountain"><div class="cc-holiday-credit">Santa Tracker artwork by Google · CC BY</div></div>';
+ const banner=document.querySelector('.hero-banner');if(banner)banner.insertAdjacentElement('beforebegin',hero);
+ const a=document.getElementById('announcement');if(a)a.textContent='The elves are helping out · Handmade Christmas creations · Pay on delivery';
+ 
 })();
+</script>
 </script></body></html>
