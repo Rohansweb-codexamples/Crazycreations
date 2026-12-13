@@ -83,7 +83,7 @@ async function saveSettings(e){e.preventDefault();try{await api('saveSettings',{
  const snow=document.createElement('div');snow.className='cc-winter-decor';snow.setAttribute('aria-hidden','true');
  for(let i=0;i<7;i++){const flake=document.createElement('i');flake.className='cc-snowflake';snow.appendChild(flake)}
  document.body.appendChild(snow);
- const hero=document.querySelector('.hero-banner,.hero,.kiosk-preview');
+ const hero=document.querySelector('.hero-banner,.hero,.kiosk-preview,.top');
  if(hero){const scene=document.createElement('div');scene.className='cc-mini-scene';scene.setAttribute('aria-hidden','true');scene.innerHTML='<div class="cc-mini-tree a"></div><div class="cc-mini-tree b"></div><div class="cc-mini-elf"><i></i><b></b></div>';hero.appendChild(scene);
  const stamp=document.createElement('div');stamp.className='cc-winter-stamp';stamp.textContent='ELVES AT WORK · CHRISTMAS SPECIAL';hero.insertAdjacentElement('afterbegin',stamp)}
  const announce=document.getElementById('announcement');if(announce)announce.textContent='The elves are helping out · Handmade Christmas creations · Pay on delivery';
