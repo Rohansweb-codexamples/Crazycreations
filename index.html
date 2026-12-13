@@ -194,6 +194,17 @@ body.cc-christmas .cc-elf-workshop{display:block!important}
 @keyframes cc-wrap{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-33deg)}}
 @keyframes cc-gift-work{0%,100%{translate:0 0}50%{translate:8px -2px}}
 @media(max-width:650px){.cc-elf-workshop{height:116px!important;opacity:.88}.cc-workbench{width:190px;height:33px;bottom:17px}.cc-workbench:before,.cc-workbench:after{top:28px;height:17px}.cc-elf{transform:scale(.68);transform-origin:bottom center;bottom:46px}.cc-elf.left{left:calc(50% - 115px)}.cc-elf.right{left:calc(50% + 49px);transform:scaleX(-1) scale(.68)}.cc-gift{bottom:49px;transform:scale(.7)}.cc-gift.g2{bottom:52px}}
+
+/* Google Santa Tracker scenes: placed in the page flow, never fixed over the content */
+.cc-elf-workshop{display:none!important}
+.christmas-scene{display:none!important}
+.cc-google-elf-scenes{display:none}
+body.cc-christmas .cc-google-elf-scenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:min(1180px,92%);margin:18px auto 26px;position:relative;z-index:3}
+.cc-google-elf-card{min-width:0;overflow:hidden;border:3px solid #fff;border-radius:20px;background:linear-gradient(145deg,#e8f7ff,#fff);box-shadow:0 10px 28px #245c4830;position:relative}
+.cc-google-elf-card h3{margin:0;padding:10px 14px;background:linear-gradient(90deg,#0e704d,#16885d);color:#fff;font:800 15px 'DM Sans',sans-serif;letter-spacing:.3px}
+.cc-google-elf-card iframe{display:block;width:100%;height:clamp(170px,24vw,260px);border:0;background:#d9f0fb}
+.cc-google-elf-credit{grid-column:1/-1;text-align:center;color:#547c70;font-size:10px;margin-top:-5px}
+@media(max-width:650px){body.cc-christmas .cc-google-elf-scenes{grid-template-columns:1fr;width:94%;gap:10px;margin:12px auto 18px}.cc-google-elf-card iframe{height:210px}}
 </style></head><body>
 <div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
@@ -254,5 +265,20 @@ load();
  const elf=(side)=>'<div class="cc-elf '+side+'"><i class="hat"></i><i class="face"></i><i class="ear one"></i><i class="ear two"></i><i class="eye"></i><i class="smile"></i><i class="collar"></i><i class="body"></i><i class="arm"><i class="hand"></i></i><i class="leg"></i><i class="leg two"></i><i class="shoe"></i><i class="shoe two"></i></div>';
  scene.innerHTML='<div class="cc-workbench"></div>'+elf('left')+elf('right')+'<i class="cc-gift"></i><i class="cc-gift g2"></i>';
  document.body.appendChild(scene);
+})();
+</script>
+<script>
+(()=> {
+ const today=new Date(),season=today.getMonth()===11&&today.getDate()>=1&&today.getDate()<=26;
+ document.querySelectorAll('.cc-elf-workshop').forEach(n=>n.remove());
+ if(!season||document.querySelector('.cc-google-elf-scenes'))return;
+ const panel=document.createElement('section');
+ panel.className='cc-google-elf-scenes';
+ panel.setAttribute('aria-label','Google Santa Tracker animated elf scenes');
+ panel.innerHTML=
+  '<article class="cc-google-elf-card"><h3>Elf Ski · Snowy mountain run</h3><iframe title="Google Santa Tracker Elf Ski scene" src="https://santatracker.google.com/st/scenes/elfski/" loading="lazy" allow="fullscreen; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe></article>'+
+  '<article class="cc-google-elf-card"><h3>Elf Maker · North Pole workshop</h3><iframe title="Google Santa Tracker Elf Maker scene" src="https://santatracker.google.com/st/scenes/elfmaker/" loading="lazy" allow="fullscreen; gamepad" referrerpolicy="strict-origin-when-cross-origin"></iframe></article>'+
+  '<div class="cc-google-elf-credit">Google Santa Tracker scenes · Google’s open-source project · CC BY artwork</div>';
+ const anchor=document.querySelector('.hero-banner');if(anchor)anchor.insertAdjacentElement('afterend',panel);
 })();
 </script>
