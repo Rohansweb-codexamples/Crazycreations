@@ -163,8 +163,8 @@ body:not(.cc-christmas) .cc-winter-world,body:not(.cc-christmas) .cc-snow-layer,
 
 
 /* Quiet animated North Pole workshop */
-.cc-elf-workshop{position:fixed!important;left:0!important;right:0!important;bottom:0!important;height:164px!important;z-index:2!important;pointer-events:none!important;overflow:hidden!important;display:none!important}
-body.cc-christmas .cc-elf-workshop{display:block!important}
+.cc-elf-workshop{display:none!important}
+body.cc-christmas .cc-elf-workshop{display:none!important}
 .cc-elf-workshop:before{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(180deg,#e9f8ffdd,#fff 75%);border-top:2px solid #d7edf5}
 .cc-workbench{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(360px,48vw);height:48px;background:linear-gradient(#a96c42,#754326);border:4px solid #61371f;border-radius:9px 9px 3px 3px;box-shadow:0 7px 0 #59351f}
 .cc-workbench:before,.cc-workbench:after{content:"";position:absolute;top:42px;width:13px;height:28px;background:#704323;border-radius:0 0 4px 4px}
@@ -193,7 +193,7 @@ body.cc-christmas .cc-elf-workshop{display:block!important}
 @keyframes cc-elf-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
 @keyframes cc-wrap{0%,100%{transform:rotate(24deg)}50%{transform:rotate(-33deg)}}
 @keyframes cc-gift-work{0%,100%{translate:0 0}50%{translate:8px -2px}}
-@media(max-width:650px){.cc-elf-workshop{height:116px!important;opacity:.88}.cc-workbench{width:190px;height:33px;bottom:17px}.cc-workbench:before,.cc-workbench:after{top:28px;height:17px}.cc-elf{transform:scale(.68);transform-origin:bottom center;bottom:46px}.cc-elf.left{left:calc(50% - 115px)}.cc-elf.right{left:calc(50% + 49px);transform:scaleX(-1) scale(.68)}.cc-gift{bottom:49px;transform:scale(.7)}.cc-gift.g2{bottom:52px}}
+@media(max-width:650px){.cc-elf-workshop{display:none!important}.cc-workbench{width:190px;height:33px;bottom:17px}.cc-workbench:before,.cc-workbench:after{top:28px;height:17px}.cc-elf{transform:scale(.68);transform-origin:bottom center;bottom:46px}.cc-elf.left{left:calc(50% - 115px)}.cc-elf.right{left:calc(50% + 49px);transform:scaleX(-1) scale(.68)}.cc-gift{bottom:49px;transform:scale(.7)}.cc-gift.g2{bottom:52px}}
 </style>
 <style>
 /* Home-page elf and simple appearance controls */
@@ -207,33 +207,16 @@ body.cc-christmas .cc-home-elf{display:block}
 .cc-site-controls button{border:1px solid #edc6df;background:#fff;color:#963c7c;border-radius:24px;padding:10px 14px;font:700 11px 'DM Sans',sans-serif;box-shadow:0 5px 18px #6d42631c;cursor:pointer}
 .cc-site-controls button[aria-pressed="true"]{background:linear-gradient(110deg,#ffe0ef,#eadcff);border-color:#e8b4d7}
 /* Custom cursors: a candy-cane pointer for Christmas and a vivid gradient pointer for the normal shop */
-body.cc-festive-cursor,body.cc-festive-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M4 2L31 17L19 20L13 33Z' fill='%23fff' stroke='%230b6848' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M8 7L24 16M14 17L19 20' stroke='%23c83245' stroke-width='3.2' stroke-linecap='round'/%3E%3Cpath d='M23 25l2-4 2 4 4 1-4 2-2 4-2-4-4-2z' fill='%23f4c84a' stroke='%23a56c20' stroke-width='.8'/%3E%3C/svg%3E") 4 2,auto!important}
-body.cc-gradient-cursor,body.cc-gradient-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff58aa'/%3E%3Cstop offset='.48' stop-color='%239b69ff'/%3E%3Cstop offset='1' stop-color='%234fc9f2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 2L31 17L19 20L13 33Z' fill='url(%23g)' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M19 20L27 28' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 4 2,auto!important}
+/* Christmas cursor is a real emoji that follows the pointer. */
+body.cc-emoji-cursor,body.cc-emoji-cursor *{cursor:none!important}
+.cc-emoji-pointer{display:none;position:fixed;left:0;top:0;z-index:99999;pointer-events:none;font:28px/1 system-ui,sans-serif;filter:drop-shadow(0 2px 3px #173c2c66);transform:translate(5px,5px)}
+body.cc-emoji-cursor .cc-emoji-pointer{display:block}
 @media(max-width:650px){.cc-home-elf{right:10px;bottom:3px;width:105px}.cc-site-controls{left:10px;bottom:10px;gap:6px}.cc-site-controls button{padding:9px 11px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.cc-home-elf,.cc-elf-wave{animation:none!important}}
 </style></head><body>
 <div class="cc-site-controls" aria-label="Website appearance settings"><button id="ccThemeToggle" type="button" aria-pressed="true">Christmas: On</button><button id="ccCursorToggle" type="button" aria-pressed="true">Festive cursor: On</button></div>\n<div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
-<section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high"><div class="cc-home-elf" aria-hidden="true">
-<svg viewBox="0 0 180 220" role="presentation">
-<ellipse cx="91" cy="207" rx="48" ry="8" fill="#563b5830"/>
-<path d="M49 83Q20 61 8 85Q30 108 56 101M127 83Q153 61 171 85Q148 108 121 101" fill="#f3c18f" stroke="#bd815e" stroke-width="3"/>
-<path d="M53 70Q50 33 91 30Q132 32 130 75L124 111H57Z" fill="#e9b789"/>
-<path d="M51 56Q49 25 77 17Q100 10 121 27L145 7L137 57Q110 43 89 48Q67 52 51 56Z" fill="#d83e50" stroke="#a9283c" stroke-width="3"/>
-<path d="M136 8Q148 1 154 12Q158 22 146 26L137 22Z" fill="#fff5e9"/>
-<path d="M53 72Q90 85 130 70L127 91Q90 111 56 91Z" fill="#fff5e9"/>
-<circle cx="76" cy="76" r="4" fill="#33433c"/><circle cx="108" cy="76" r="4" fill="#33433c"/>
-<path d="M82 91Q92 99 102 91" fill="none" stroke="#a54c4c" stroke-width="3" stroke-linecap="round"/>
-<path d="M62 108Q91 96 119 108L132 174Q92 188 49 174Z" fill="#16845a" stroke="#0e6746" stroke-width="3"/>
-<path d="M62 113L91 128L119 113L127 128L91 145L54 128Z" fill="#f7f0df"/>
-<path d="M57 132Q37 137 30 157" fill="none" stroke="#16845a" stroke-width="17" stroke-linecap="round"/>
-<path class="cc-elf-wave" d="M122 132Q146 120 151 96" fill="none" stroke="#16845a" stroke-width="17" stroke-linecap="round"/>
-<circle cx="151" cy="94" r="10" fill="#e9b789"/>
-<path d="M66 174L64 197M111 174L116 197" stroke="#33443b" stroke-width="14" stroke-linecap="round"/>
-<path d="M47 199Q61 192 75 200L76 210H43Q39 204 47 199ZM104 200Q119 192 132 201L137 210H105Q99 205 104 200Z" fill="#c43849"/>
-<path d="M55 167Q90 180 124 167" fill="none" stroke="#f5d16f" stroke-width="5"/>
-<circle cx="91" cy="157" r="5" fill="#f5d16f"/>
-</svg></div></section>
+<section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high"></section>
 <main class="wrap"><section class="benefits"><div class="benefit"><div class="benefit-icon">♡</div><div><strong>Made for creativity</strong><small>Unique handmade finds</small></div></div><div class="benefit"><div class="benefit-icon">✿</div><div><strong>Made with creativity</strong><small>Find your next favourite</small></div></div><div class="benefit"><div class="benefit-icon">✓</div><div><strong>Pay on delivery</strong><small>Pay when your order arrives</small></div></div></section>
 <section id="categories"><div class="section-head"><div><div class="eyebrow">Find your next project</div><h2>Explore our creations</h2><p>Discover colourful, creative pieces ready to take home.</p></div></div><div class="categories"><button class="category" onclick="categorySearch('jewellery')"><strong>Jewellery & accessories</strong><small>Handmade pieces to wear</small><em>◉</em></button><button class="category" onclick="categorySearch('paper')"><strong>Paper creations</strong><small>Cards, gifts & decorations</small><em>✂</em></button><button class="category" onclick="categorySearch('paint')"><strong>Painted creations</strong><small>Colourful one-of-a-kind finds</small><em>✿</em></button><button class="category" onclick="categorySearch('sewing')"><strong>Sewn & knitted</strong><small>Cosy and crafty creations</small><em>◎</em></button></div></section>
 <section id="shop"><div class="section-head"><div><div class="eyebrow">The handmade collection</div><h2>Shop all products</h2><p>Discover something special and add it to your basket.</p></div><div class="shopbar"><input class="search" id="search" placeholder="Search handmade creations…" oninput="render()"></div></div><div id="products" class="products"><div class="empty">Loading the craft shelves…</div></div></section>
@@ -281,11 +264,13 @@ load();
   }
  }
  buildWinter();
+ const emojiPointer=document.createElement('span');emojiPointer.className='cc-emoji-pointer';emojiPointer.textContent='🎄';emojiPointer.setAttribute('aria-hidden','true');body.appendChild(emojiPointer);
+ document.addEventListener('pointermove',e=>{emojiPointer.style.left=e.clientX+'px';emojiPointer.style.top=e.clientY+'px'});
  const themeButton=document.getElementById('ccThemeToggle');
  const cursorButton=document.getElementById('ccCursorToggle');
  function paint(){
   body.classList.toggle('cc-christmas',christmas);
-  body.classList.toggle('cc-festive-cursor',christmas&&cursor);body.classList.toggle('cc-gradient-cursor',!christmas&&cursor);
+  body.classList.toggle('cc-emoji-cursor',christmas&&cursor);body.classList.toggle('cc-gradient-cursor',!christmas&&cursor);
   themeButton.textContent='Christmas: '+(christmas?'On':'Off');
   themeButton.setAttribute('aria-pressed',String(christmas));
   cursorButton.textContent='Festive cursor: '+(cursor?'On':'Off');
