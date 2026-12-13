@@ -197,7 +197,7 @@ body.cc-christmas .cc-elf-workshop{display:none!important}
 </style>
 <style>
 /* Home-page elf and simple appearance controls */
-.cc-home-elf{display:none;position:absolute;right:clamp(16px,5vw,76px);bottom:8px;width:clamp(105px,13vw,170px);z-index:2;pointer-events:none;filter:drop-shadow(0 12px 12px #563b5830);animation:cc-elf-home-bob 3.4s ease-in-out infinite}
+.hero-banner{position:relative;min-height:260px}.cc-home-elf{display:none;position:absolute;right:clamp(16px,5vw,76px);bottom:8px;width:clamp(105px,13vw,170px);z-index:2;pointer-events:none;filter:drop-shadow(0 12px 12px #563b5830);animation:cc-elf-home-bob 3.4s ease-in-out infinite}
 body.cc-christmas .cc-home-elf{display:block}
 .cc-home-elf svg{display:block;width:100%;height:auto;overflow:visible}
 .cc-elf-wave{transform-origin:124px 132px;animation:cc-elf-home-wave 1.8s ease-in-out infinite}
@@ -216,7 +216,28 @@ body.cc-emoji-cursor .cc-emoji-pointer{display:block}
 </style></head><body>
 <div class="cc-site-controls" aria-label="Website appearance settings"><button id="ccThemeToggle" type="button" aria-pressed="true">Christmas: On</button><button id="ccCursorToggle" type="button" aria-pressed="true">Festive cursor: On</button></div>\n<div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
-<section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high"></section>
+<section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high">
+<div class="cc-home-elf" role="img" aria-label="A cheerful Christmas elf waving hello">
+<svg viewBox="0 0 180 220" xmlns="http://www.w3.org/2000/svg">
+<ellipse cx="90" cy="207" rx="48" ry="8" fill="#173c2c" opacity=".16"/>
+<path d="M54 83 28 68 8 82 32 101 57 105M126 83l27-17 19 17-24 20-28 5" fill="#e9b98d" stroke="#a86d54" stroke-width="3" stroke-linejoin="round"/>
+<path d="M47 91Q90 69 133 91l-8 65H55z" fill="#167b50" stroke="#0d5c3a" stroke-width="4"/>
+<path d="m48 94 42 18 42-18-9 20-33 14-33-14z" fill="#fff4dc"/>
+<path d="M61 151h58l8 43H53z" fill="#b72e43"/>
+<path d="M62 185h-23q-13 0-13 12v5h48v-6q0-11-12-11M119 185h23q13 0 13 12v5h-48v-6q0-11 12-11" fill="#263d38"/>
+<path d="M47 53Q38 27 63 16q37-18 68 7l-11 38-56 7z" fill="#c42f42" stroke="#922334" stroke-width="3"/>
+<path d="m50 53 69 4-5 16-66-5z" fill="#fff4e8"/>
+<circle cx="66" cy="16" r="9" fill="#fff"/>
+<path d="M48 59Q90 35 132 59l-4 42q-4 31-38 31T52 101z" fill="#f2c49d" stroke="#b77c61" stroke-width="3"/>
+<path d="M50 79 27 72 11 87l19 13 23-9M129 80l23-21 14 4-7 29-24 10" fill="#f2c49d" stroke="#b77c61" stroke-width="3" stroke-linejoin="round"/>
+<path d="M135 68q19-23 24-5" fill="none" stroke="#f2c49d" stroke-width="10" stroke-linecap="round"/>
+<circle cx="75" cy="87" r="4" fill="#263d38"/><circle cx="105" cy="87" r="4" fill="#263d38"/>
+<path d="M80 105q10 10 20 0" fill="none" stroke="#a94d55" stroke-width="3" stroke-linecap="round"/>
+<path d="m52 56-18 2 11-15-18-5 21-8 4-17 10 16 19 0-13 13 2 14" fill="#c42f42"/>
+<path d="M52 58h76" stroke="#fff4e8" stroke-width="8" stroke-linecap="round"/>
+<path d="M130 82q20-28 31-8" fill="none" stroke="#f2c49d" stroke-width="9" stroke-linecap="round"/>
+<path d="M154 75q15-11 17 2" fill="none" stroke="#f2c49d" stroke-width="8" stroke-linecap="round"/>
+</svg></div></section>
 <main class="wrap"><section class="benefits"><div class="benefit"><div class="benefit-icon">♡</div><div><strong>Made for creativity</strong><small>Unique handmade finds</small></div></div><div class="benefit"><div class="benefit-icon">✿</div><div><strong>Made with creativity</strong><small>Find your next favourite</small></div></div><div class="benefit"><div class="benefit-icon">✓</div><div><strong>Pay on delivery</strong><small>Pay when your order arrives</small></div></div></section>
 <section id="categories"><div class="section-head"><div><div class="eyebrow">Find your next project</div><h2>Explore our creations</h2><p>Discover colourful, creative pieces ready to take home.</p></div></div><div class="categories"><button class="category" onclick="categorySearch('jewellery')"><strong>Jewellery & accessories</strong><small>Handmade pieces to wear</small><em>◉</em></button><button class="category" onclick="categorySearch('paper')"><strong>Paper creations</strong><small>Cards, gifts & decorations</small><em>✂</em></button><button class="category" onclick="categorySearch('paint')"><strong>Painted creations</strong><small>Colourful one-of-a-kind finds</small><em>✿</em></button><button class="category" onclick="categorySearch('sewing')"><strong>Sewn & knitted</strong><small>Cosy and crafty creations</small><em>◎</em></button></div></section>
 <section id="shop"><div class="section-head"><div><div class="eyebrow">The handmade collection</div><h2>Shop all products</h2><p>Discover something special and add it to your basket.</p></div><div class="shopbar"><input class="search" id="search" placeholder="Search handmade creations…" oninput="render()"></div></div><div id="products" class="products"><div class="empty">Loading the craft shelves…</div></div></section>
