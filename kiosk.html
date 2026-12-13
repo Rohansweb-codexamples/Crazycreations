@@ -56,6 +56,31 @@ body.cc-christmas .snow{opacity:.65}
 .cc-kiosk-credit{font-size:9px;color:#527d73;text-align:right;grid-column:1/-1}
 body:not(.cc-christmas) .christmas-scene,body:not(.cc-christmas) .snow{display:none!important}
 @media(max-width:700px){body.cc-christmas .hero{grid-template-columns:1fr;text-align:center;gap:10px;padding:10px 15px;min-height:0}body.cc-christmas .hero-copy p{margin:auto}.cc-kiosk-art{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.cc-kiosk-art img{height:65px}.cc-kiosk-credit{text-align:center}}
+</style><style>
+/* CrazyCreations winter wonderland: decorative scenery, optional snow and festive cursor */
+.cc-winter-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cc-winter-world .cc-pines{position:absolute;bottom:0;width:112px;height:190px;filter:drop-shadow(0 7px 4px #174d3c25)}
+.cc-winter-world .cc-pines:before{content:"";position:absolute;left:0;bottom:28px;width:0;height:0;border-left:56px solid transparent;border-right:56px solid transparent;border-bottom:150px solid #176b4c}
+.cc-winter-world .cc-pines:after{content:"";position:absolute;left:12px;bottom:0;width:88px;height:115px;background:linear-gradient(180deg,#25865e,#0d563f);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.cc-winter-world .cc-pines i{position:absolute;z-index:1;left:51px;bottom:0;width:10px;height:38px;background:#805333}
+.cc-winter-world .p1{left:-20px;transform:scale(.82)}.cc-winter-world .p2{left:7%;transform:scale(.53);transform-origin:bottom}.cc-winter-world .p3{right:2%;transform:scale(.7);transform-origin:bottom}.cc-winter-world .p4{right:-28px;transform:scale(1.05);transform-origin:bottom}
+.cc-winter-world:after{content:"";position:absolute;bottom:-32px;left:-5%;width:110%;height:76px;background:linear-gradient(180deg,#fff 0%,#eaf7ff 75%);border-radius:50% 50% 0 0;box-shadow:0 -8px 25px #d7efff88}
+.cc-snow-layer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.cc-snowflake{position:absolute;top:-24px;width:var(--s,7px);height:var(--s,7px);border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #fff;opacity:.92;animation:cc-fall var(--d,13s) linear var(--delay,0s) infinite}
+@keyframes cc-fall{to{transform:translate3d(var(--drift,35px),110vh,0) rotate(360deg)}}
+.cc-snow-toggle{position:fixed;right:18px;bottom:18px;z-index:110;border:1px solid #fff;background:linear-gradient(120deg,#126747,#1d8a5c);color:white;border-radius:30px;padding:12px 17px;font:800 13px 'DM Sans',sans-serif;box-shadow:0 8px 24px #164e3b44;cursor:pointer}
+.cc-snow-toggle[aria-pressed="false"]{background:#fff;color:#176b4c;border-color:#b8ddc9}
+body.cc-christmas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%23176b4c' stroke-width='1.5' d='M16 1l3.1 9.2L28 6l-4.2 8.9L32 18l-9.5 2.1L26 29l-8.5-5.5L14 32l-2.5-8.5L3 29l3.5-8.9L0 18l8.2-3.1L4 6l8.9 4.2z'/%3E%3C/svg%3E") 16 16, auto}
+body.cc-christmas a,body.cc-christmas button,body.cc-christmas input,body.cc-christmas textarea,body.cc-christmas select{cursor:pointer}
+body.cc-christmas .cc-winter-world{display:block}
+body.cc-christmas .cc-winter-world,body.cc-christmas .cc-snow-layer{display:block}
+body.cc-christmas .cc-holiday-hero,body.cc-christmas .cc-scene-gallery,body.cc-christmas .cc-admin-holiday,body.cc-christmas .cc-kiosk-art{display:none!important}
+body.cc-christmas .hero-banner{margin-bottom:18px}
+body.cc-christmas .cc-snow-layer.cc-snow-off{display:none}
+body.cc-christmas .cc-snow-toggle{display:block}
+body:not(.cc-christmas) .cc-winter-world,body:not(.cc-christmas) .cc-snow-layer,body:not(.cc-christmas) .cc-snow-toggle{display:none!important}
+@media(max-width:700px){.cc-winter-world .p2{left:3%;transform:scale(.38);transform-origin:bottom}.cc-winter-world .p3{right:0;transform:scale(.45);transform-origin:bottom}.cc-winter-world .p1{transform:scale(.48);transform-origin:bottom}.cc-winter-world .p4{transform:scale(.58);transform-origin:bottom}.cc-snow-toggle{right:12px;bottom:12px;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.cc-snowflake{animation:none}}
 </style></head><body><header class="top"><div class="brand">CrazyCreations · CHRISTMAS KIOSK</div><div class="controls"><button onclick="goFullscreen()">⛶ Full screen</button><button onclick="exitKiosk()">Exit kiosk</button></div></header><div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><section class="hero"><div class="christmas-scene" aria-hidden="true"><div class="tree one"></div><div class="tree two"></div><div class="elf one"><i></i><b></b></div><div class="elf two"><i></i><b></b></div></div><div class="eyebrow">NORTH POLE WORKSHOP · CHRISTMAS SPECIAL</div><h1>Christmas creations!</h1><p>The elves are helping out at CrazyCreations, choosing their favourite handmade creations for the Christmas shop.</p></section><main id="grid" class="grid"><div class="empty">Loading starred creations…</div></main><footer class="footer">The elves are helping out · Made with imagination at CrazyCreations · Pay on delivery</footer>
 <script>
 const API="https://script.google.com/macros/s/AKfycbySzBM9pwxqNBwz_Ck2WF6IG7P0wiurQwqmg-mrsSqVwFas4-RymXuxkc5T7qtlE_QE/exec";
@@ -68,17 +93,23 @@ async function exitKiosk(){const pin=prompt('Enter the admin code to exit kiosk 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();exitKiosk()}});
 load();setInterval(load,60000);
 
-const seasonNow=new Date(),isChristmas=seasonNow.getMonth()===11&&seasonNow.getDate()>=1&&seasonNow.getDate()<=26;
-document.body.classList.toggle('cc-christmas',isChristmas);
-if(isChristmas){
- const hero=document.querySelector('.hero');
- const copy=document.createElement('div');copy.className='hero-copy';
- const eyebrow=hero.querySelector('.eyebrow'),heading=hero.querySelector('h1'),paragraph=hero.querySelector('p');
- copy.append(eyebrow,heading,paragraph);
- const art=document.createElement('div');art.className='cc-kiosk-art';
- art.innerHTML='<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker: Elves in the workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker: Elf on the slopes"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/jamband_2x.png" alt="Google Santa Tracker: Elf Jamband"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/railroad_2x.png" alt="Google Santa Tracker: North Pole railway"><div class="cc-kiosk-credit">Santa Tracker artwork by Google · CC BY</div>';
- hero.append(copy,art);
-}
-
-if(!isChristmas){document.querySelector('.brand').textContent='CrazyCreations · KIOSK';document.querySelector('.eyebrow').textContent='FEATURED HANDMADE CREATIONS';document.querySelector('.hero h1').textContent='Featured creations';document.querySelector('.hero p').textContent='Discover the creations we have picked out for our shop display.';document.querySelector('.footer').textContent='Handmade with imagination at CrazyCreations · Pay on delivery';}
+</script>
+<script>
+(()=> {
+ const now=new Date(),isChristmas=now.getMonth()===11&&now.getDate()>=1&&now.getDate()<=26;
+ document.body.classList.toggle('cc-christmas',isChristmas);
+ if(!isChristmas)return;
+ const world=document.createElement('div');world.className='cc-winter-world';world.setAttribute('aria-hidden','true');
+ ['p1','p2','p3','p4'].forEach(n=>{const tree=document.createElement('div');tree.className='cc-pines '+n;tree.innerHTML='<i></i>';world.appendChild(tree)});
+ document.body.appendChild(world);
+ const layer=document.createElement('div');layer.className='cc-snow-layer';layer.setAttribute('aria-hidden','true');
+ for(let i=0;i<32;i++){const f=document.createElement('i');f.className='cc-snowflake';f.style.left=(i*37%100)+'%';f.style.setProperty('--s',(3+(i%6)*1.5)+'px');f.style.setProperty('--d',(9+(i%11)*1.4)+'s');f.style.setProperty('--delay',(-i*.83)+'s');f.style.setProperty('--drift',((i%2?1:-1)*(12+i%45))+'px');layer.appendChild(f)}
+ document.body.appendChild(layer);
+ let enabled=true;try{enabled=localStorage.getItem('cc-snow-enabled')!=='false'}catch(e){}
+ layer.classList.toggle('cc-snow-off',!enabled);
+ const toggle=document.createElement('button');toggle.className='cc-snow-toggle';toggle.type='button';toggle.setAttribute('aria-pressed',String(enabled));
+ const paint=()=>{toggle.textContent=enabled?'Snow: On':'Snow: Off';toggle.setAttribute('aria-pressed',String(enabled));layer.classList.toggle('cc-snow-off',!enabled)};
+ toggle.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem('cc-snow-enabled',String(enabled))}catch(e){}paint()});
+ document.body.appendChild(toggle);paint();
+})();
 </script></body></html>
