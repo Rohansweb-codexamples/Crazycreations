@@ -74,8 +74,6 @@ async function delProduct(id){if(!confirm('Delete this creation from the shop?')
 async function saveSettings(e){e.preventDefault();try{await api('saveSettings',{token,settings:{StoreName:document.getElementById('sname').value,Announcement:document.getElementById('sannouncement').value,DeliveryMessage:document.getElementById('sdelivery').value}});await refresh();alert('Shop settings saved!')}catch(err){alert(err.message)}}
 </script>
 <script>
-
-<script>
 (()=> {
  const d=new Date(),isChristmas=d.getMonth()===11&&d.getDate()>=1&&d.getDate()<=26;
  document.body.classList.toggle('cc-christmas',isChristmas);
@@ -89,5 +87,4 @@ async function saveSettings(e){e.preventDefault();try{await api('saveSettings',{
  const login=document.getElementById('loginWrap');if(login)login.insertAdjacentElement('beforebegin',banner);
  
 })();
-</script>
 </script></body></html>
