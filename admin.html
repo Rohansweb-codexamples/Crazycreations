@@ -39,6 +39,12 @@ body.cc-christmas .page-title,body.cc-christmas .toolbar h2{color:#176b4c}
 body.cc-christmas .btn{background:linear-gradient(100deg,#176d4c,#b72e45);color:#fff}
 body.cc-christmas .cc-seasonal-ribbon{display:none!important}
 @media(max-width:760px){.cc-admin-holiday{grid-template-columns:1fr}.cc-admin-holiday-pics{justify-content:flex-start}.cc-admin-holiday-pics img{height:100px}}
+</style><style>
+.cc-admin-holiday-pics{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cc-admin-holiday-pics figure{margin:0;overflow:hidden;border:2px solid #fff;border-radius:12px;background:#e8f5ed;box-shadow:0 5px 14px #176b4c20}
+.cc-admin-holiday-pics img{display:block;width:100%;height:95px;object-fit:cover}
+.cc-admin-holiday-pics figcaption{padding:5px 7px;color:#176b4c;font-size:10px;font-weight:800}
+@media(max-width:650px){.cc-admin-holiday-pics img{height:68px}.cc-admin-holiday-pics{gap:5px}}
 </style></head><body>
 <header class="top"><div class="brand">Crazy<span>Creations</span> <small style="font:700 12px 'DM Sans';opacity:.9">STORE STUDIO</small></div><div class="toplinks"><a href="kiosk.html" target="_blank">Open kiosk screen ↗</a><a href="index.html">View shop ↗</a><button type="button" onclick="logout()">Sign out</button></div></header>
 <section id="loginWrap" class="login-wrap"><div class="login"><h1>Welcome back!</h1><p class="muted">Sign in to manage your creations, sales and deliveries.</p><form onsubmit="login(event)"><div class="field"><label>Admin PIN</label><input id="pin" type="password" required autocomplete="current-password"></div><div id="loginMsg"></div><button class="btn wide">Open my dashboard</button></form></div></section>
@@ -83,7 +89,7 @@ async function saveSettings(e){e.preventDefault();try{await api('saveSettings',{
  document.body.appendChild(snow);
  
  const banner=document.createElement('section');banner.className='cc-admin-holiday';
- banner.innerHTML='<div><h2>The North Pole helpers are here!</h2><p>The elves are helping you run CrazyCreations this Christmas.</p></div><div><div class="cc-admin-holiday-pics"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker elves in their workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker elf skiing"></div><small style="display:block;text-align:right;color:#66847a;font-size:10px;margin-top:5px">Santa Tracker artwork by Google · CC BY</small></div>';
+ banner.innerHTML='<div><h2>The North Pole helpers are here!</h2><p>The elves are helping you run CrazyCreations this Christmas.</p></div><div><div class="cc-admin-holiday-pics"><figure><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker: Elf workshop"><figcaption>Elf workshop</figcaption></figure><figure><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker: Snowy slopes"><figcaption>Snowy slopes</figcaption></figure><figure><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/jamband_2x.png" alt="Google Santa Tracker: Elf Jamband"><figcaption>Elf Jamband</figcaption></figure><figure><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/wrapbattle_2x.png" alt="Google Santa Tracker: Wrapping presents"><figcaption>Wrapping presents</figcaption></figure><figure><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/presentbounce_2x.png" alt="Google Santa Tracker: Present workshop"><figcaption>Present workshop</figcaption></figure><figure><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/railroad_2x.png" alt="Google Santa Tracker: North Pole railway"><figcaption>North Pole railway</figcaption></figure></div><small style="display:block;text-align:right;color:#66847a;font-size:10px;margin-top:5px">Santa Tracker artwork by Google · CC BY</small></div>';
  const login=document.getElementById('loginWrap');if(login)login.insertAdjacentElement('beforebegin',banner);
  
 })();
