@@ -27,6 +27,21 @@ body{background:linear-gradient(180deg,#75c8f2 0%,#dff5ff 46%,#fff 100%);color:#
 .hero>*{position:relative;z-index:1}.grid,.top,.footer{position:relative;z-index:1}
 @media(max-width:900px){.hero{padding:15px 90px}.tree{transform:scale(.65);transform-origin:bottom}.tree.two{transform:scale(.55)}.elf{transform:scale(.72);transform-origin:bottom}.elf.two{transform:scale(-.72,.72)}}
 @media(max-width:520px){.hero{padding:12px 8px;min-height:125px}.christmas-scene{opacity:.2}.hero p{max-width:90%}}
+</style><style>
+body:not(.cc-christmas){background:linear-gradient(130deg,#fff8fd,#f4eaff 45%,#e9faff);color:#973b8b}
+body:not(.cc-christmas) .top{background:linear-gradient(100deg,#ff69b2,#b978ff,#61c8ee,#ffad67)}
+body:not(.cc-christmas) .hero{padding:clamp(16px,3vh,36px) 15px 18px;min-height:0}
+body:not(.cc-christmas) .eyebrow{color:#c44b9b}
+body:not(.cc-christmas) .hero h1{background:linear-gradient(90deg,#f04f9e,#a56aff,#41b8df);-webkit-background-clip:text;background-clip:text;color:transparent}
+body:not(.cc-christmas) .hero p{color:#a36c9d}
+body:not(.cc-christmas) .card{border:1px solid #f3cce5;box-shadow:0 12px 30px #ce7fb329}
+body:not(.cc-christmas) .info h2{color:#ad3f91}
+body:not(.cc-christmas) .desc,body:not(.cc-christmas) .sold{color:#a76b9d}
+body:not(.cc-christmas) .price{color:#a53d91}
+body:not(.cc-christmas) .star{background:linear-gradient(100deg,#ff62aa,#ffad69)}
+body:not(.cc-christmas) .footer{background:transparent;color:#ad6c9f}
+body:not(.cc-christmas) .christmas-scene,body:not(.cc-christmas) .snow{display:none!important}
+body:not(.cc-christmas) .cc-seasonal-ribbon{display:none!important}
 </style></head><body><header class="top"><div class="brand">CrazyCreations · CHRISTMAS KIOSK</div><div class="controls"><button onclick="goFullscreen()">⛶ Full screen</button><button onclick="exitKiosk()">Exit kiosk</button></div></header><div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><section class="hero"><div class="christmas-scene" aria-hidden="true"><div class="tree one"></div><div class="tree two"></div><div class="elf one"><i></i><b></b></div><div class="elf two"><i></i><b></b></div></div><div class="eyebrow">NORTH POLE WORKSHOP · CHRISTMAS SPECIAL</div><h1>Christmas creations!</h1><p>The elves are helping out at CrazyCreations, choosing their favourite handmade creations for the Christmas shop.</p></section><main id="grid" class="grid"><div class="empty">Loading starred creations…</div></main><footer class="footer">The elves are helping out · Made with imagination at CrazyCreations · Pay on delivery</footer>
 <script>
 const API="https://script.google.com/macros/s/AKfycbySzBM9pwxqNBwz_Ck2WF6IG7P0wiurQwqmg-mrsSqVwFas4-RymXuxkc5T7qtlE_QE/exec";
@@ -38,4 +53,8 @@ async function goFullscreen(){try{if(!document.fullscreenElement)await document.
 async function exitKiosk(){const pin=prompt('Enter the admin code to exit kiosk mode:');if(pin===null)return;try{await api('login',{pin});if(document.fullscreenElement)await document.exitFullscreen();location.href='admin.html'}catch(e){alert('Incorrect code. Kiosk mode will stay open.')}} 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement){e.preventDefault();exitKiosk()}});
 load();setInterval(load,60000);
+
+const seasonNow=new Date(),isChristmas=seasonNow.getMonth()===11&&seasonNow.getDate()>=1&&seasonNow.getDate()<=26;
+document.body.classList.toggle('cc-christmas',isChristmas);
+if(!isChristmas){document.querySelector('.brand').textContent='CrazyCreations · KIOSK';document.querySelector('.eyebrow').textContent='FEATURED HANDMADE CREATIONS';document.querySelector('.hero h1').textContent='Featured creations';document.querySelector('.hero p').textContent='Discover the creations we have picked out for our shop display.';document.querySelector('.footer').textContent='Handmade with imagination at CrazyCreations · Pay on delivery';}
 </script></body></html>
