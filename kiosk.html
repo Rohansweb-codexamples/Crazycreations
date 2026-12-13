@@ -49,13 +49,13 @@ body.cc-christmas .hero-copy{min-width:0}
 body.cc-christmas .hero-copy .eyebrow{color:#b52e45}
 body.cc-christmas .hero-copy h1{background:linear-gradient(90deg,#b52e45,#176b4c);-webkit-background-clip:text;background-clip:text;color:transparent}
 body.cc-christmas .hero-copy p{color:#286a61;margin:0;max-width:650px}
-.cc-kiosk-art{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-width:0}
-.cc-kiosk-art img{width:100%;height:145px;object-fit:cover;border-radius:15px;border:4px solid #fff;box-shadow:0 8px 20px #236b5930}
+.cc-kiosk-art{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-width:0}
+.cc-kiosk-art img{width:100%;height:clamp(72px,11vh,125px);object-fit:cover;border-radius:15px;border:4px solid #fff;box-shadow:0 8px 20px #236b5930}
 body.cc-christmas .christmas-scene{display:none!important}
 body.cc-christmas .snow{opacity:.65}
 .cc-kiosk-credit{font-size:9px;color:#527d73;text-align:right;grid-column:1/-1}
 body:not(.cc-christmas) .christmas-scene,body:not(.cc-christmas) .snow{display:none!important}
-@media(max-width:700px){body.cc-christmas .hero{grid-template-columns:1fr;text-align:center;gap:10px;padding:10px 15px;min-height:0}body.cc-christmas .hero-copy p{margin:auto}.cc-kiosk-art img{height:85px}.cc-kiosk-credit{text-align:center}}
+@media(max-width:700px){body.cc-christmas .hero{grid-template-columns:1fr;text-align:center;gap:10px;padding:10px 15px;min-height:0}body.cc-christmas .hero-copy p{margin:auto}.cc-kiosk-art{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.cc-kiosk-art img{height:65px}.cc-kiosk-credit{text-align:center}}
 </style></head><body><header class="top"><div class="brand">CrazyCreations · CHRISTMAS KIOSK</div><div class="controls"><button onclick="goFullscreen()">⛶ Full screen</button><button onclick="exitKiosk()">Exit kiosk</button></div></header><div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><section class="hero"><div class="christmas-scene" aria-hidden="true"><div class="tree one"></div><div class="tree two"></div><div class="elf one"><i></i><b></b></div><div class="elf two"><i></i><b></b></div></div><div class="eyebrow">NORTH POLE WORKSHOP · CHRISTMAS SPECIAL</div><h1>Christmas creations!</h1><p>The elves are helping out at CrazyCreations, choosing their favourite handmade creations for the Christmas shop.</p></section><main id="grid" class="grid"><div class="empty">Loading starred creations…</div></main><footer class="footer">The elves are helping out · Made with imagination at CrazyCreations · Pay on delivery</footer>
 <script>
 const API="https://script.google.com/macros/s/AKfycbySzBM9pwxqNBwz_Ck2WF6IG7P0wiurQwqmg-mrsSqVwFas4-RymXuxkc5T7qtlE_QE/exec";
@@ -76,7 +76,7 @@ if(isChristmas){
  const eyebrow=hero.querySelector('.eyebrow'),heading=hero.querySelector('h1'),paragraph=hero.querySelector('p');
  copy.append(eyebrow,heading,paragraph);
  const art=document.createElement('div');art.className='cc-kiosk-art';
- art.innerHTML='<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker elves at work"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker elf skiing"><div class="cc-kiosk-credit">Santa Tracker artwork by Google · CC BY</div>';
+ art.innerHTML='<img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker: Elves in the workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker: Elf on the slopes"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/jamband_2x.png" alt="Google Santa Tracker: Elf Jamband"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/railroad_2x.png" alt="Google Santa Tracker: North Pole railway"><div class="cc-kiosk-credit">Santa Tracker artwork by Google · CC BY</div>';
  hero.append(copy,art);
 }
 
