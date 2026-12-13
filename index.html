@@ -114,6 +114,31 @@ body.cc-christmas .cc-scene-gallery{display:block}
 .cc-scene-tile span{display:block;padding:9px 12px;background:linear-gradient(90deg,#0c684c,#178552);color:#fff;font-size:12px;font-weight:800}
 .cc-scene-credit{font-size:10px;color:#66847a;text-align:right;margin-top:7px}
 @media(max-width:650px){.cc-scene-gallery .cc-scene-row{grid-template-columns:1fr 1fr;gap:9px}.cc-scene-tile img{height:120px}.cc-scene-tile span{font-size:10px;padding:7px}}
+</style><style>
+/* CrazyCreations winter wonderland: decorative scenery, optional snow and festive cursor */
+.cc-winter-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.cc-winter-world .cc-pines{position:absolute;bottom:0;width:112px;height:190px;filter:drop-shadow(0 7px 4px #174d3c25)}
+.cc-winter-world .cc-pines:before{content:"";position:absolute;left:0;bottom:28px;width:0;height:0;border-left:56px solid transparent;border-right:56px solid transparent;border-bottom:150px solid #176b4c}
+.cc-winter-world .cc-pines:after{content:"";position:absolute;left:12px;bottom:0;width:88px;height:115px;background:linear-gradient(180deg,#25865e,#0d563f);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.cc-winter-world .cc-pines i{position:absolute;z-index:1;left:51px;bottom:0;width:10px;height:38px;background:#805333}
+.cc-winter-world .p1{left:-20px;transform:scale(.82)}.cc-winter-world .p2{left:7%;transform:scale(.53);transform-origin:bottom}.cc-winter-world .p3{right:2%;transform:scale(.7);transform-origin:bottom}.cc-winter-world .p4{right:-28px;transform:scale(1.05);transform-origin:bottom}
+.cc-winter-world:after{content:"";position:absolute;bottom:-32px;left:-5%;width:110%;height:76px;background:linear-gradient(180deg,#fff 0%,#eaf7ff 75%);border-radius:50% 50% 0 0;box-shadow:0 -8px 25px #d7efff88}
+.cc-snow-layer{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.cc-snowflake{position:absolute;top:-24px;width:var(--s,7px);height:var(--s,7px);border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #fff;opacity:.92;animation:cc-fall var(--d,13s) linear var(--delay,0s) infinite}
+@keyframes cc-fall{to{transform:translate3d(var(--drift,35px),110vh,0) rotate(360deg)}}
+.cc-snow-toggle{position:fixed;right:18px;bottom:18px;z-index:110;border:1px solid #fff;background:linear-gradient(120deg,#126747,#1d8a5c);color:white;border-radius:30px;padding:12px 17px;font:800 13px 'DM Sans',sans-serif;box-shadow:0 8px 24px #164e3b44;cursor:pointer}
+.cc-snow-toggle[aria-pressed="false"]{background:#fff;color:#176b4c;border-color:#b8ddc9}
+body.cc-christmas{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' stroke='%23176b4c' stroke-width='1.5' d='M16 1l3.1 9.2L28 6l-4.2 8.9L32 18l-9.5 2.1L26 29l-8.5-5.5L14 32l-2.5-8.5L3 29l3.5-8.9L0 18l8.2-3.1L4 6l8.9 4.2z'/%3E%3C/svg%3E") 16 16, auto}
+body.cc-christmas a,body.cc-christmas button,body.cc-christmas input,body.cc-christmas textarea,body.cc-christmas select{cursor:pointer}
+body.cc-christmas .cc-winter-world{display:block}
+body.cc-christmas .cc-winter-world,body.cc-christmas .cc-snow-layer{display:block}
+body.cc-christmas .cc-holiday-hero,body.cc-christmas .cc-scene-gallery,body.cc-christmas .cc-admin-holiday,body.cc-christmas .cc-kiosk-art{display:none!important}
+body.cc-christmas .hero-banner{margin-bottom:18px}
+body.cc-christmas .cc-snow-layer.cc-snow-off{display:none}
+body.cc-christmas .cc-snow-toggle{display:block}
+body:not(.cc-christmas) .cc-winter-world,body:not(.cc-christmas) .cc-snow-layer,body:not(.cc-christmas) .cc-snow-toggle{display:none!important}
+@media(max-width:700px){.cc-winter-world .p2{left:3%;transform:scale(.38);transform-origin:bottom}.cc-winter-world .p3{right:0;transform:scale(.45);transform-origin:bottom}.cc-winter-world .p1{transform:scale(.48);transform-origin:bottom}.cc-winter-world .p4{transform:scale(.58);transform-origin:bottom}.cc-snow-toggle{right:12px;bottom:12px;padding:10px 14px}}
+@media(prefers-reduced-motion:reduce){.cc-snowflake{animation:none}}
 </style></head><body>
 <div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
@@ -141,23 +166,3 @@ function removeItem(id){basket=basket.filter(x=>String(x.id)!==String(id));count
 async function placeOrder(e){e.preventDefault();if(!basket.length)return;let btn=document.getElementById('placeBtn');btn.disabled=true;btn.textContent='Placing order…';let d=Object.fromEntries(new FormData(e.target).entries());d.items=basket.map(x=>({id:x.id,quantity:x.quantity}));try{let r=await api('placeOrder',d);basket=[];count();e.target.reset();document.getElementById('checkoutMsg').innerHTML='<div class="notice">Your order has been placed! Order number: <b>'+esc(r.orderId)+'</b>. Total: <b>'+money(r.total)+'</b>. Pay when it arrives.</div>';btn.textContent='Order placed';await load()}catch(err){document.getElementById('checkoutMsg').innerHTML='<div class="notice error">'+esc(err.message)+'</div>';btn.disabled=false;btn.textContent='Place order'}}
 load();
 </script>
-<script>
-(()=> {
- const d=new Date(),isChristmas=d.getMonth()===11&&d.getDate()>=1&&d.getDate()<=26;
- document.body.classList.toggle('cc-christmas',isChristmas);
- if(!isChristmas)return;
- const snow=document.createElement('div');snow.className='cc-winter-decor';snow.setAttribute('aria-hidden','true');
- for(let i=0;i<7;i++){const flake=document.createElement('i');flake.className='cc-snowflake';snow.appendChild(flake)}
- document.body.appendChild(snow);
- 
- const hero=document.createElement('section');hero.className='cc-holiday-hero';
- hero.innerHTML='<div class="cc-holiday-copy"><div class="eyebrow">NORTH POLE WORKSHOP · CHRISTMAS SPECIAL</div><h1>The elves are helping out!</h1><p>Our little helpers have arrived at CrazyCreations to bring some North Pole magic to the handmade shop.</p></div><div class="cc-holiday-pictures"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfmaker_2x.png" alt="Google Santa Tracker elves creating in the workshop"><img src="https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/elfski_2x.png" alt="Google Santa Tracker elf enjoying a snowy mountain"><div class="cc-holiday-credit">Santa Tracker artwork by Google · CC BY</div></div>';
- const banner=document.querySelector('.hero-banner');if(banner)banner.insertAdjacentElement('beforebegin',hero);
- const heroGallery="<section class=\"cc-scene-gallery\" aria-label=\"A little North Pole magic\"><h2>A little North Pole magic</h2><div class=\"cc-scene-row\"><article class=\"cc-scene-tile\"><img loading=\"lazy\" src=\"https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/jamband_2x.png\" alt=\"Google Santa Tracker scene: Elf Jamband\"><span>Elf Jamband</span></article><article class=\"cc-scene-tile\"><img loading=\"lazy\" src=\"https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/wrapbattle_2x.png\" alt=\"Google Santa Tracker scene: Wrapping presents\"><span>Wrapping presents</span></article><article class=\"cc-scene-tile\"><img loading=\"lazy\" src=\"https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/presentbounce_2x.png\" alt=\"Google Santa Tracker scene: Present workshop\"><span>Present workshop</span></article></div><div class=\"cc-scene-credit\">Santa Tracker artwork by Google · CC BY</div></section>";
- const lowerGallery="<section class=\"cc-scene-gallery\" aria-label=\"The elves are busy at work\"><h2>The elves are busy at work</h2><div class=\"cc-scene-row\"><article class=\"cc-scene-tile\"><img loading=\"lazy\" src=\"https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/railroad_2x.png\" alt=\"Google Santa Tracker scene: North Pole railway\"><span>North Pole railway</span></article><article class=\"cc-scene-tile\"><img loading=\"lazy\" src=\"https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/buildandbolt_2x.png\" alt=\"Google Santa Tracker scene: Toy workshop\"><span>Toy workshop</span></article><article class=\"cc-scene-tile\"><img loading=\"lazy\" src=\"https://raw.githubusercontent.com/google/santa-tracker-web/main/static/img/scenes/snowball_2x.png\" alt=\"Google Santa Tracker scene: Snowball fun\"><span>Snowball fun</span></article></div><div class=\"cc-scene-credit\">Santa Tracker artwork by Google · CC BY</div></section>";
- const bannerEl=document.querySelector('.hero-banner');if(bannerEl)bannerEl.insertAdjacentHTML('afterend',heroGallery);
- const aboutEl=document.querySelector('.about');if(aboutEl)aboutEl.insertAdjacentHTML('beforebegin',lowerGallery);
- const a=document.getElementById('announcement');if(a)a.textContent='The elves are helping out · Handmade Christmas creations · Pay on delivery';
- 
-})();
-</script></body></html>
