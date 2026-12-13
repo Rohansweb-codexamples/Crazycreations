@@ -59,6 +59,28 @@ footer b{color:#d83e9b}
 @media(max-width:540px){.products{grid-template-columns:1fr}.photo{height:280px}}
 .sale-price{color:#ec4d9e;font-size:21px;font-weight:900}.old-price{color:#bd91b4;text-decoration:line-through;font-size:13px;margin-left:6px}.sale-tag{position:absolute;top:12px;left:12px;padding:7px 12px;border-radius:20px;background:linear-gradient(100deg,#ff68ae,#ffad68);color:#fff;font-size:11px;font-weight:900;box-shadow:0 4px 12px #c34e9b44}
 
+</style><style>
+/* Automatic CrazyCreations Christmas season: 1–26 December */
+.cc-seasonal-ribbon{display:none;text-align:center;padding:9px 14px;background:linear-gradient(90deg,#0b6848,#178552,#b52d43);color:#fff;font-weight:800;letter-spacing:.5px;font-size:12px}
+body.cc-christmas .cc-seasonal-ribbon{display:block}
+.cc-winter-decor{display:none;position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+body.cc-christmas .cc-winter-decor{display:block}
+.cc-snowflake{position:absolute;top:-18px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 9px #fff;animation:cc-snowfall linear infinite}
+.cc-snowflake:nth-child(1){left:6%;animation-duration:13s}.cc-snowflake:nth-child(2){left:18%;animation-duration:17s;animation-delay:-8s}.cc-snowflake:nth-child(3){left:32%;animation-duration:15s;animation-delay:-4s}.cc-snowflake:nth-child(4){left:47%;animation-duration:19s;animation-delay:-12s}.cc-snowflake:nth-child(5){left:62%;animation-duration:14s;animation-delay:-6s}.cc-snowflake:nth-child(6){left:77%;animation-duration:18s;animation-delay:-10s}.cc-snowflake:nth-child(7){left:91%;animation-duration:16s;animation-delay:-3s}
+@keyframes cc-snowfall{to{transform:translate3d(24px,110vh,0)}}
+body.cc-christmas .announcement,body.cc-christmas .top{background:linear-gradient(100deg,#0c684c,#188552 55%,#b72e45)!important;color:#fff}
+body.cc-christmas .nav{border-bottom:3px solid #b72e45}
+body.cc-christmas .logo,body.cc-christmas .logo span{color:#176b4c}
+body.cc-christmas .basket,body.cc-christmas .primary,.cc-christmas .btn{background:linear-gradient(100deg,#176d4c,#b72e45)!important;color:#fff}
+body.cc-christmas .hero-banner{background:linear-gradient(100deg,#d8f3e6,#f7d9df,#d8effb)}
+body.cc-christmas .hero-banner img{filter:saturate(.9)}
+body.cc-christmas .benefit,body.cc-christmas .card,body.cc-christmas .product-card,body.cc-christmas .panel{border-color:#cfe8d9}
+body.cc-christmas .section-head h2,body.cc-christmas .page-title{color:#176b4c}
+body.cc-christmas footer{background:linear-gradient(100deg,#0c684c,#176d4c);color:#fff}
+body.cc-christmas .cc-seasonal-ribbon{display:block}
+.cc-winter-stamp{display:none}
+body.cc-christmas .cc-winter-stamp{display:inline-block;margin:0 0 10px;padding:7px 12px;border-radius:20px;background:#176d4c;color:white;font-size:11px;font-weight:900;letter-spacing:1px}
+@media(prefers-reduced-motion:reduce){.cc-snowflake{animation:none}}
 </style></head><body>
 <div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
@@ -85,4 +107,19 @@ function qty(id,n){let i=basket.find(x=>String(x.id)===String(id)),p=products.fi
 function removeItem(id){basket=basket.filter(x=>String(x.id)!==String(id));count();openBasket()}
 async function placeOrder(e){e.preventDefault();if(!basket.length)return;let btn=document.getElementById('placeBtn');btn.disabled=true;btn.textContent='Placing order…';let d=Object.fromEntries(new FormData(e.target).entries());d.items=basket.map(x=>({id:x.id,quantity:x.quantity}));try{let r=await api('placeOrder',d);basket=[];count();e.target.reset();document.getElementById('checkoutMsg').innerHTML='<div class="notice">Your order has been placed! Order number: <b>'+esc(r.orderId)+'</b>. Total: <b>'+money(r.total)+'</b>. Pay when it arrives.</div>';btn.textContent='Order placed';await load()}catch(err){document.getElementById('checkoutMsg').innerHTML='<div class="notice error">'+esc(err.message)+'</div>';btn.disabled=false;btn.textContent='Place order'}}
 load();
+</script>
+<script>
+(()=> {
+ const now=new Date(), christmas=now.getMonth()===11&&now.getDate()>=1&&now.getDate()<=26;
+ document.body.classList.toggle('cc-christmas',christmas);
+ if(!christmas)return;
+ const ribbon=document.createElement('div');ribbon.className='cc-seasonal-ribbon';ribbon.textContent='THE NORTH POLE WORKSHOP · CHRISTMAS AT CRAZYCREATIONS'; 
+ const top=document.querySelector('.announcement,.top');if(top)top.insertAdjacentElement('afterend',ribbon);else document.body.prepend(ribbon);
+ const snow=document.createElement('div');snow.className='cc-winter-decor';snow.setAttribute('aria-hidden','true');
+ for(let i=0;i<7;i++){const flake=document.createElement('i');flake.className='cc-snowflake';snow.appendChild(flake)}
+ document.body.appendChild(snow);
+ const hero=document.querySelector('.hero-banner,.hero,.kiosk-preview');
+ if(hero){const stamp=document.createElement('div');stamp.className='cc-winter-stamp';stamp.textContent='ELVES AT WORK · CHRISTMAS SPECIAL';hero.insertAdjacentElement('afterbegin',stamp)}
+ const announce=document.getElementById('announcement');if(announce)announce.textContent='The elves are helping out · Handmade Christmas creations · Pay on delivery';
+})();
 </script></body></html>
