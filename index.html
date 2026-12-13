@@ -256,10 +256,18 @@ body.cc-christmas .cc-santa-elves{display:flex!important;position:absolute!impor
  .cc-santa-elves img{width:16.2%!important}
 }
 </style>
+<style>
+/* The elves sit outside the seasonal hero, so hiding the normal banner cannot hide them. */
+.cc-santa-elves{display:flex!important;position:relative!important;inset:auto!important;width:100%!important;height:clamp(145px,19vw,215px)!important;min-height:145px!important;margin:0!important;padding:8px clamp(8px,3vw,36px) 0!important;z-index:4!important;visibility:visible!important;opacity:1!important;align-items:flex-end!important;justify-content:space-evenly!important;gap:1%!important;overflow:hidden!important;pointer-events:none!important;background:linear-gradient(100deg,#dff5e8 0%,#f7f1e8 48%,#dceeff 100%)!important;border-bottom:3px solid #d5e9dc}
+body.cc-christmas .cc-santa-elves{display:flex!important;position:relative!important;inset:auto!important;z-index:4!important}
+.cc-santa-elves img{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;width:15%!important;max-width:155px!important;height:100%!important;max-height:none!important;min-width:0!important;object-fit:contain!important;object-position:center bottom!important;filter:drop-shadow(0 7px 6px #263a3230)!important;animation:cc-tracker-elf-bounce 2.4s ease-in-out infinite!important}
+@media(max-width:650px){.cc-santa-elves{height:145px!important;padding:5px 3px 0!important}.cc-santa-elves img{width:16.2%!important}}
+</style>
 </head><body>
 <div class="cc-site-controls" aria-label="Website appearance settings"><button id="ccThemeToggle" type="button" aria-pressed="true">Christmas: On</button></div><div class="announcement" id="announcement">Handmade with love · Lovely creations · Pay on delivery</div>
 <header class="nav"><a class="logo" href="#">Crazy<span>Creations</span></a><div class="navright"><a class="navlink" href="#categories">Explore creations</a><a class="navlink" href="#shop">Shop all</a><button class="basket" onclick="openBasket()">Basket <b id="basketCount">0</b></button></div></header>
 <section class="hero-banner" aria-label="CrazyCreations craft store"><img src="https://raw.githubusercontent.com/Rohansweb-codexamples/Crazycreations/main/CrazyCreations%20Craft%20Store%20Banner.png" alt="CrazyCreations Craft Store — Create, Craft, Be Creative" fetchpriority="high">
+</section>
 <div class="cc-santa-elves" aria-label="Six animated elves from Google Santa Tracker">
 <img src="assets/elves/elf-1-front.svg" alt="Santa Tracker elf 1">
 <img src="assets/elves/elf-2-front.svg" alt="Santa Tracker elf 2">
@@ -267,7 +275,7 @@ body.cc-christmas .cc-santa-elves{display:flex!important;position:absolute!impor
 <img src="assets/elves/elf-4-front.svg" alt="Santa Tracker elf 4">
 <img src="assets/elves/elf-5-front.svg" alt="Santa Tracker elf 5">
 <img src="assets/elves/elf-6-front.svg" alt="Santa Tracker elf 6">
-</div></section>
+</div>
 <main class="wrap"><section class="benefits"><div class="benefit"><div class="benefit-icon">♡</div><div><strong>Made for creativity</strong><small>Unique handmade finds</small></div></div><div class="benefit"><div class="benefit-icon">✿</div><div><strong>Made with creativity</strong><small>Find your next favourite</small></div></div><div class="benefit"><div class="benefit-icon">✓</div><div><strong>Pay on delivery</strong><small>Pay when your order arrives</small></div></div></section>
 <section id="categories"><div class="section-head"><div><div class="eyebrow">Find your next project</div><h2>Explore our creations</h2><p>Discover colourful, creative pieces ready to take home.</p></div></div><div class="categories"><button class="category" onclick="categorySearch('jewellery')"><strong>Jewellery & accessories</strong><small>Handmade pieces to wear</small><em>◉</em></button><button class="category" onclick="categorySearch('paper')"><strong>Paper creations</strong><small>Cards, gifts & decorations</small><em>✂</em></button><button class="category" onclick="categorySearch('paint')"><strong>Painted creations</strong><small>Colourful one-of-a-kind finds</small><em>✿</em></button><button class="category" onclick="categorySearch('sewing')"><strong>Sewn & knitted</strong><small>Cosy and crafty creations</small><em>◎</em></button></div></section>
 <section id="shop"><div class="section-head"><div><div class="eyebrow">The handmade collection</div><h2>Shop all products</h2><p>Discover something special and add it to your basket.</p></div><div class="shopbar"><input class="search" id="search" placeholder="Search handmade creations…" oninput="render()"></div></div><div id="products" class="products"><div class="empty">Loading the craft shelves…</div></div></section>
